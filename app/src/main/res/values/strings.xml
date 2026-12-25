@@ -1,0 +1,93 @@
+<resources>
+    <string name="app_name">G Tools</string>
+    <string name="app_tagline">Deterministic Gmail Status Checker</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_bridge">Bridge</string>
+    <string name="nav_rules">Rules</string>
+
+    <!-- Controls -->
+    <string name="action_start">START</string>
+    <string name="action_resume">RESUME</string>
+    <string name="action_pause">PAUSE</string>
+    <string name="action_stop">STOP</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_share_csv">Share CSV</string>
+    <string name="action_view_report">Final Report</string>
+    <string name="action_close">Close</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_evaluate">Evaluate</string>
+
+    <!-- Modes & Status -->
+    <string name="mode_demo">Demo Mode</string>
+    <string name="mode_live">Live Extension</string>
+    <string name="status_idle">Ready</string>
+    <string name="status_running">Running</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_paused_safety">Paused · Security Check</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_bridge_disconnected">Extension Offline</string>
+    <string name="status_bridge_connecting">Connecting…</string>
+    <string name="status_bridge_connected">Extension Connected</string>
+    <string name="status_bridge_error">Bridge Error</string>
+
+    <!-- KPI Labels -->
+    <string name="kpi_total">Total</string>
+    <string name="kpi_available">AVAILABLE</string>
+    <string name="kpi_unavailable">UNAVAILABLE</string>
+    <string name="kpi_unknown">UNKNOWN</string>
+
+    <!-- Filters -->
+    <string name="filter_all">All</string>
+
+    <!-- Table Headers -->
+    <string name="table_col_gmail">Gmail ID</string>
+    <string name="table_col_status">Status</string>
+
+    <!-- Section Titles -->
+    <string name="section_workflow_progress">Workflow Progress</string>
+    <string name="section_results_table">Results</string>
+    <string name="section_final_report">Final Report</string>
+    <string name="section_extension_bridge">Extension Bridge</string>
+    <string name="section_capabilities">Verified Capabilities</string>
+    <string name="section_protocol_spec">Protocol Specification</string>
+    <string name="section_protocol_log">Event Log</string>
+    <string name="section_exact_rules">Exact Deterministic Rules</string>
+    <string name="section_rule_sandbox">Rule Evaluator Sandbox</string>
+    <string name="section_security_exclusions">Strict Exclusions</string>
+    <string name="section_workflow_steps">8-Step Workflow</string>
+
+    <!-- Banners & Empty States -->
+    <string name="demo_disclaimer">Demo mode uses synthetic local accounts to test START, PAUSE, STOP, reporting, and CSV export. Real account switching stays disabled until a paired browser extension verifies it.</string>
+    <string name="live_offline_notice">Connect to a separately authorized G Tools browser extension over localhost WebSocket. Account switching is never simulated in Live mode.</string>
+    <string name="empty_results_title">No check results yet</string>
+    <string name="empty_results_subtitle">Tap START to run the deterministic check workflow and populate Gmail ID status records.</string>
+    <string name="no_filter_matches">No accounts match this status filter.</string>
+    <string name="empty_log_subtitle">Protocol events and safety pauses will appear here.</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="csv_saved">CSV exported successfully</string>
+    <string name="csv_export_failed">Could not export CSV file</string>
+    <string name="no_results_to_export">No results available to export yet</string>
+    <string name="ai_never_overrides">Deterministic engine · AI must never override these rules</string>
+    <string name="security_pause_banner">Workflow paused for user review. Complete any CAPTCHA, 2FA, redirect, or identity verification in your browser before resuming.</string>
+    <string name="bridge_endpoint_label">Localhost WebSocket Endpoint</string>
+    <string name="bridge_endpoint_hint">ws://127.0.0.1:47321/gtools-bridge</string>
+    <string name="loopback_only_error">Only ws://127.0.0.1, ws://localhost, or wss:// endpoints are allowed.</string>
+    <string name="sandbox_input_label">Google Account email page text</string>
+    <string name="sandbox_input_placeholder">Paste visible text from the Google Account email page…</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_app_logo">G Tools logo</string>
+    <string name="cd_status_indicator">Connection status indicator</string>
+    <string name="cd_clear_results">Clear current results</string>
+    <string name="cd_copy_rule">Copy rule text</string>
+    <string name="cd_copy_spec">Copy protocol specification</string>
+    <string name="cd_view_details">View result details</string>
+    <string name="cd_run_mode">Select run mode</string>
+    <string name="agent_service_description">Lets G Tools read the screen and tap: in Chrome for the Gmail checker, and only in allowed apps for an instruction you approve. Goal and plain-language steps send limited, masked text to Google Gemini.\n\nG Tools স্ক্রিন পড়তে ও ট্যাপ করতে পারে: Gmail checker-এর জন্য Chrome-এ, আর আপনার অনুমোদিত Instruction-এ শুধু অনুমোদিত অ্যাপে। goal ও সাধারণ ভাষার ধাপে সীমিত, আংশিক ঢাকা লেখা Google Gemini-তে যায়।</string>
+</resources>
