@@ -11,7 +11,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.agent.GToolsAccessibilityService
 import com.example.ui.theme.GToolsTheme
@@ -38,8 +37,6 @@ class InstructionActivity : ComponentActivity() {
                 var items by remember { mutableStateOf(store.all()) }
                 var editing by remember { mutableStateOf<Instruction?>(null) }
                 var deleting by remember { mutableStateOf<Instruction?>(null) }
-                var key by remember { mutableStateOf(store.apiKey) }
-                var model by remember { mutableStateOf(store.model) }
                 var plan by remember { mutableStateOf<Pair<Instruction, List<Step>>?>(null) }
                 var message by remember { mutableStateOf("") }
                 var busy by remember { mutableStateOf(false) }
@@ -60,8 +57,7 @@ class InstructionActivity : ComponentActivity() {
                         try {
                             var steps = InstructionParser.steps(item.text)
                             if (steps.any { it.natural }) {
-                                if (store.apiKey.isEmpty()) throw PlanError("Natural-language steps need a Gemini API key")
-                                steps = Planner(GeminiBrain(store.apiKey, store.model)::ask).plan(item.text)
+                                steps = Planner(GeminiBrain()::ask).plan(item.text)
                             }
                             InstructionParser.expand(steps, InstructionParser.variables(item.text))
                             plan = item to steps
@@ -85,11 +81,7 @@ class InstructionActivity : ComponentActivity() {
                             Text("Accessibility permission is off. Running needs it. / Accessibility চালু নেই; Run করতে এটি লাগবে।")
                             TextButton({ startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }) { Text("Accessibility Settings") }
                         }
-                        OutlinedTextField(key, { key = it; store.apiKey = it }, Modifier.fillMaxWidth(),
-                            label = { Text("Gemini API key (encrypted on this phone)") },
-                            visualTransformation = PasswordVisualTransformation(), singleLine = true)
-                        OutlinedTextField(model, { model = it; store.model = it }, Modifier.fillMaxWidth(),
-                            label = { Text("Gemini model") }, singleLine = true)
+                        Text("AI: Supabase + Gemini 3.5 Flash-Lite", style = MaterialTheme.typography.bodyMedium)
 
                         OutlinedTextField(apps, { apps = it; store.allowedApps = it; plan = null }, Modifier.fillMaxWidth(),
                             label = { Text("Allowed apps (package names) / অনুমোদিত অ্যাপ") })

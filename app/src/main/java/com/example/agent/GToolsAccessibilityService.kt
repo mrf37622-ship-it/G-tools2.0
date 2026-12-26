@@ -63,7 +63,7 @@ class GToolsAccessibilityService : AccessibilityService() {
             instructions.log("--- $name")
             try {
                 val vars = InstructionParser.variables(text)
-                val brain = instructions.apiKey.takeIf { it.isNotEmpty() }?.let { GeminiBrain(it, instructions.model) }
+                val brain = GeminiBrain()
                 val device = AndroidDevice(this@GToolsAccessibilityService, policy::allowsApp) { check(it) }
                 val runner = InstructionRunner(device, brain, vars.values, policy, vars, instructions::log)
                 if (withTimeoutOrNull(300_000) { runner.run(InstructionParser.expand(steps, vars)) } == null) {

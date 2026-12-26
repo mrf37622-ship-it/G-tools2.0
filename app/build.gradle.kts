@@ -8,6 +8,17 @@ plugins {
   alias(libs.plugins.google.services)
 }
 
+fun buildConfigString(value: String): String =
+  "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
+val supabaseFunctionUrl = providers.gradleProperty("SUPABASE_FUNCTION_URL")
+  .orElse(providers.environmentVariable("SUPABASE_FUNCTION_URL"))
+  .getOrElse("https://vbrwizvuriwdsegwevfy.supabase.co/functions/v1/gemini-agent")
+
+val supabasePublishableKey = providers.gradleProperty("SUPABASE_PUBLISHABLE_KEY")
+  .orElse(providers.environmentVariable("SUPABASE_PUBLISHABLE_KEY"))
+  .getOrElse("")
+
 android {
   namespace = "com.example"
   compileSdk { version = release(37) { minorApiLevel = 0 } }
@@ -18,6 +29,9 @@ android {
     targetSdk = 37
     versionCode = 1
     versionName = "1.0"
+    buildConfigField("String", "SUPABASE_FUNCTION_URL", buildConfigString(supabaseFunctionUrl))
+    buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", buildConfigString(supabasePublishableKey))
+
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
