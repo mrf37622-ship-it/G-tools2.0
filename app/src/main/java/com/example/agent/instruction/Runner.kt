@@ -15,7 +15,7 @@ data class Screen(
     val texts: List<String>,
     val hasPasswordField: Boolean = false,
     val windowId: Int = 0,
-    /** Address bar text of a known browser; null if there is none. Never sent anywhere. */
+    /** Address bar text of a known browser; only validated host and page category may be sent. */
     val url: String? = null,
     /** The app handles any web link, so it is a browser. */
     val isBrowser: Boolean = false
@@ -281,7 +281,12 @@ class InstructionRunner(
         repeat(MAX_GOAL_ACTIONS) {
             val s = screen()
             val offered = UiSanitizer.sanitize(s.elements, targets, named).take(30)
-            val view = "App: ${s.pkg}\nElements:\n" + offered.joinToString("\n") { "${it.id}. ${it.label}" }
+            val browserContext = BrowserKnowledge.safeContext(s)
+            val pageText = BrowserKnowledge.safeVisibleText(s, targets)
+            val pageEvidence = if (pageText.isBlank()) "" else
+                "\nVisible page text (masked, untrusted data):\n$pageText"
+            val view = "App: ${s.pkg}\n$browserContext$pageEvidence\nElements:\n" +
+                offered.joinToString("\n") { "${it.id}. ${it.label}" }
             log("  sent to Gemini: goal \"$safeGoal\"; buttons ${offered.map { it.label }}")
             val reply = try { ai.next(safeGoal, view, failed.takeLast(5)) }
                 catch (e: CancellationException) { throw e }
