@@ -136,4 +136,3 @@ private object KnowledgeRouter {
             .joinToString("\n\n")
     }
 }
-\n
